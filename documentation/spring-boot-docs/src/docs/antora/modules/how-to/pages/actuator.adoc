@@ -38,3 +38,31 @@ To export these, you will need to convert these states to some set of numbers so
 The following example shows one way to write such an exporter:
 
 include-code::MyHealthMetricsExportConfiguration[]
+
+[[howto.actuator.jackson-object-mapper]]
+== Jackson ObjectMapper for Actuator Endpoints
+
+Spring Boot Actuator endpoints return their responses as JSON. By default, they use a
+dedicated `EndpointObjectMapper` rather than the application's main `ObjectMapper`.  
+This behavior is controlled by the property
+`management.endpoints.jackson.isolated-object-mapper`.
+
+The isolated `EndpointObjectMapper` ensures that management endpoint output remains
+consistent and is not affected by application-specific Jackson customizations.  
+
+If you want Actuator endpoints to reuse the same `ObjectMapper` as your application
+(for example, to apply custom serializers, modules, or property naming strategies),
+you can disable the isolated mapper by setting the following property:
+
+[source,yaml]
+----
+management:
+  endpoints:
+    jackson:
+      isolated-object-mapper: false
+----
+
+With this setting disabled, Actuator endpoints will reuse the application’s main
+`ObjectMapper`.
+
+
